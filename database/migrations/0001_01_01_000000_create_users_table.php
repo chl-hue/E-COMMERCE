@@ -15,15 +15,23 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
+            
+            // CORRECTED: Single definition for custom columns
+            $table->string('usertype')->default('0'); // Changed default to string '0' for consistency with type
+            $table->string('phone')->nullable();
+            $table->string('address')->nullable();
+            
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
             $table->foreignId('current_team_id')->nullable();
             $table->string('profile_photo_path', 2048)->nullable();
             $table->timestamps();
-            $table->string('usertype')->default(0);
-            $table->string('phone')->nullable();
-            $table->string('address')->nullable();
+            
+            // The following duplicate lines were REMOVED:
+            // $table->string('usertype')->default(0); 
+            // $table->string('phone')->nullable();
+            // $table->string('address')->nullable();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
