@@ -114,14 +114,13 @@
             color: #1e88e5;
         }
     </style>
-{{-- Removed the body tag as it's part of the layout master --}}
 
     <div class="products-card">
         <div class="header">
             <h1>Products Management</h1>
             <div class="header-buttons"> 
-                <a href="/admin/categories" class="category-button">Manage Categories</a> 
-                <a href="/admin/products/create" class="add-button">Manage Product</a> 
+                <a href="#" class="category-button">Manage Categories</a> 
+                <a href="#" class="add-button">Manage Product</a> 
             </div>
         </div>
 
@@ -168,6 +167,4 @@
             </tbody>
         </table>
     </div>
-
-{{-- Removed the closing body and html tags --}}
 @endsection

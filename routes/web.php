@@ -32,7 +32,7 @@ Route::get('/admin/dashboard', function () {
     return view('admin.dashboard'); 
 })->name('admin.admin_dashboard');
 
-route::get('poducts', [ProductController::class, 'index'])->name('admin.products.index');
+route::get('/products', [ProductController::class, 'index'])->name('admin.products.index');
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     // This is the important part:
@@ -41,3 +41,4 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // ... other admin routes
 });
 
+Route::get('/admin/products', [ProductController::class, 'index']);
