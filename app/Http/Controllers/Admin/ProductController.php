@@ -15,4 +15,13 @@ class ProductController extends Controller
         // This is where you return the view for the products list
         return view('admin.products.index'); 
     }
+
+    public function add_product() // <--- This method must exist
+    {
+        // Example: Fetch all products
+        // $products = Product::all(); 
+        
+        // This is where you return the view for the products list
+        return view('admin.products.add_product'); 
+    }
 }

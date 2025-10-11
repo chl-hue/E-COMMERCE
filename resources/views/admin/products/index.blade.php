@@ -119,8 +119,8 @@
         <div class="header">
             <h1>Products Management</h1>
             <div class="header-buttons"> 
-                <a href="#" class="category-button">Manage Categories</a> 
-                <a href="#" class="add-button">Manage Product</a> 
+                <a href="{{ route('admin.categories.add_category') }}" class="category-button">Manage Categories</a> 
+                <a href="{{ route('admin.products.add_product') }}" class="add-button">Manage Product</a> 
             </div>
         </div>
 
