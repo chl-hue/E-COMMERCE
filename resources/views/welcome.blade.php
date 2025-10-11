@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +7,9 @@
     <title>BEAUTY CENTRAL - Your Glam Empire</title>
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Load Tailwind CSS from CDN for simplicity -->
+    <!-- Load Tailwind CSS from CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         // Custom Tailwind Configuration for Beauty Theme
@@ -28,6 +28,34 @@
                 },
             }
         }
+        
+        // --- AUTHENTICATION SIMULATION JS ---
+        // Toggles the visibility between Guest links and Authenticated links
+        function toggleAuth(isAuthenticated) {
+            const login = document.getElementById('login-link');
+            const register = document.getElementById('register-link');
+            const dashboard = document.getElementById('dashboard-link');
+            const logout = document.getElementById('logout-button');
+
+            if (isAuthenticated) {
+                // Show Auth state
+                login.classList.add('hidden');
+                register.classList.add('hidden');
+                dashboard.classList.remove('hidden');
+                logout.classList.remove('hidden');
+            } else {
+                // Show Guest state
+                login.classList.remove('hidden');
+                register.classList.remove('hidden');
+                dashboard.classList.add('hidden');
+                logout.classList.add('hidden');
+            }
+        }
+
+        // Initialize state to Guest when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            toggleAuth(false);
+        });
     </script>
     
 </head>
@@ -37,14 +65,14 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
             
             <!-- LOGO (BEAUTY CENTRAL) -->
-            <a href="{{ url('/') }}" class="text-2xl font-bold tracking-tight text-accent-pink">
+            <a href="/" class="text-2xl font-bold tracking-tight text-accent-pink">
                 BEAUTY CENTRAL
             </a>
 
             <!-- Main Navigation Links -->
             <nav class="hidden md:flex space-x-6 text-base">
-                <!-- Link to the Shop All page -->
-                <a href="{{ url('/shop') }}" class="text-gray-600 hover:text-accent-pink font-semibold transition duration-150">Shop All</a> 
+                <!-- Link to the Shop All page (static link) -->
+                <a href="/shop" class="text-gray-600 hover:text-accent-pink font-semibold transition duration-150">Shop All</a> 
                 <a href="#" class="text-gray-600 hover:text-accent-pink font-semibold transition duration-150">New Arrivals</a>
                 <a href="#" class="text-gray-600 hover:text-accent-pink font-semibold transition duration-150">Sale</a>
             </nav>
@@ -59,44 +87,42 @@
                     </svg>
                 </button>
 
-                @if (Route::has('login'))
-                    <nav class="flex items-center justify-end gap-3">
-                        
-                        <!-- 1. Guest/Unauthenticated User -->
-                        @guest 
-                            <a
-                                href="{{ route('login') }}"
-                                class="text-accent-pink px-3 py-1.5 text-sm font-bold rounded-md hover:bg-light-pink transition duration-150">
-                                Log in
-                            </a>
+                <!-- Authentication Simulation: Toggles between Guest and Auth views using JS -->
+                <nav id="auth-links" class="flex items-center justify-end gap-3">
+                    
+                    <!-- Guest State (Visible initially) -->
+                    <a
+                        id="login-link"
+                        href="#"
+                        onclick="toggleAuth(true); return false;"
+                        class="text-accent-pink px-3 py-1.5 text-sm font-bold rounded-md hover:bg-light-pink transition duration-150">
+                        Log in
+                    </a>
 
-                            @if (Route::has('register'))
-                                <a
-                                    href="{{ route('register') }}"
-                                    class="bg-accent-pink text-white px-3 py-1.5 text-sm font-bold rounded-md shadow-md hover:bg-[#C7307A] transition duration-150 hidden sm:inline-flex">
-                                    Register
-                                </a>
-                            @endif
-                        @endguest
-                        
-                        <!-- 2. Authenticated User -->
-                        @auth
-                            <!-- Link to Dashboard/Profile (where user lands after login) -->
-                            <a href="{{ route('dashboard') }}" class="text-accent-pink px-3 py-1.5 text-sm font-bold rounded-md hover:bg-light-pink transition duration-150">
-                                Dashboard
-                            </a>
-                            
-                            <!-- Log Out Button (moved here for consistency) -->
-                            <form method="POST" action="{{ route('logout') }}" x-data>
-                                @csrf
-                                <button type="submit" class="bg-accent-pink text-white px-3 py-1.5 text-sm font-bold rounded-md shadow-md hover:bg-[#C7307A] transition duration-150">
-                                    Log Out
-                                </button>
-                            </form>
-                        @endauth
-                        
-                    </nav>
-                @endif
+                    <a
+                        id="register-link"
+                        href="#"
+                        class="bg-accent-pink text-white px-3 py-1.5 text-sm font-bold rounded-md shadow-md hover:bg-[#C7307A] transition duration-150 hidden sm:inline-flex">
+                        Register
+                    </a>
+                    
+                    <!-- Authenticated State (Hidden initially) -->
+                    <a 
+                        id="dashboard-link"
+                        href="#" 
+                        class="text-accent-pink px-3 py-1.5 text-sm font-bold rounded-md hover:bg-light-pink transition duration-150 hidden">
+                        Dashboard
+                    </a>
+                    
+                    <button 
+                        id="logout-button"
+                        type="button" 
+                        onclick="toggleAuth(false)"
+                        class="bg-accent-pink text-white px-3 py-1.5 text-sm font-bold rounded-md shadow-md hover:bg-[#C7307A] transition duration-150 hidden">
+                        Log Out
+                    </button>
+                    
+                </nav>
             </div>
         </div>
     </header>
@@ -114,37 +140,52 @@
                     Discover the finest selection of cruelty-free makeup, skincare, and beauty tools.
                 </p>
                 <!-- Shop The Collection link now points to the /shop path -->
-                <a href="{{ url('/shop') }}" class="inline-flex items-center bg-accent-pink text-white px-8 py-3 rounded-full font-bold text-lg shadow-xl hover:bg-[#C7307A] transition transform hover:scale-105 duration-300 ease-in-out">
+                <a href="/shop" class="inline-flex items-center bg-accent-pink text-white px-8 py-3 rounded-full font-bold text-lg shadow-xl hover:bg-[#C7307A] transition transform hover:scale-105 duration-300 ease-in-out">
                     Shop The Collection &rarr;
                 </a>
             </section>
 
-            <!-- FEATURED CATEGORIES -->
+            <!-- FEATURED CATEGORIES (Static Content) -->
             <section class="mb-12">
                 <h2 class="text-3xl font-bold text-center mb-10 text-primary-text">Top Categories</h2>
             
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                     
-                    @php
-                        // PHP array definition for categories
-                        $categories = [
-                            ['title' => 'FACE', 'icon' => 'Foundation, Concealer, Contour', 'emoji' => '🌸'],
-                            ['title' => 'EYES', 'icon' => 'Eyeshadow, Mascara, Liner', 'emoji' => '👁️'],
-                            ['title' => 'LIPS', 'icon' => 'Lipstick, Gloss, Liners', 'emoji' => '💄'],
-                            ['title' => 'TOOLS', 'icon' => 'Brushes, Sponges, Kits', 'emoji' => '🖌️'],
-                        ];
-                    @endphp
-                    
-                    @foreach($categories as $cat)
-                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition duration-300 text-center overflow-hidden cursor-pointer border-t-4 border-accent-pink hover:border-b-4 hover:border-t-0">
-                            <div class="transform hover:scale-[1.02] transition duration-300">
-                                <!-- Using emoji -->
-                                <span class="text-5xl mb-3 inline-block">{{ $cat['emoji'] }}</span>
-                                <h3 class="text-xl font-extrabold text-primary-text mb-1">{{ $cat['title'] }}</h3>
-                                <p class="text-sm text-gray-500 mt-2">{{ $cat['icon'] }}</p>
-                            </div>
+                    <!-- FACE Category -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition duration-300 text-center overflow-hidden cursor-pointer border-t-4 border-accent-pink hover:border-b-4 hover:border-t-0">
+                        <div class="transform hover:scale-[1.02] transition duration-300">
+                            <span class="text-5xl mb-3 inline-block">🌸</span>
+                            <h3 class="text-xl font-extrabold text-primary-text mb-1">FACE</h3>
+                            <p class="text-sm text-gray-500 mt-2">Foundation, Concealer, Contour</p>
                         </div>
-                    @endforeach
+                    </div>
+                    
+                    <!-- EYES Category -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition duration-300 text-center overflow-hidden cursor-pointer border-t-4 border-accent-pink hover:border-b-4 hover:border-t-0">
+                        <div class="transform hover:scale-[1.02] transition duration-300">
+                            <span class="text-5xl mb-3 inline-block">👁️</span>
+                            <h3 class="text-xl font-extrabold text-primary-text mb-1">EYES</h3>
+                            <p class="text-sm text-gray-500 mt-2">Eyeshadow, Mascara, Liner</p>
+                        </div>
+                    </div>
+                    
+                    <!-- LIPS Category -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition duration-300 text-center overflow-hidden cursor-pointer border-t-4 border-accent-pink hover:border-b-4 hover:border-t-0">
+                        <div class="transform hover:scale-[1.02] transition duration-300">
+                            <span class="text-5xl mb-3 inline-block">💄</span>
+                            <h3 class="text-xl font-extrabold text-primary-text mb-1">LIPS</h3>
+                            <p class="text-sm text-gray-500 mt-2">Lipstick, Gloss, Liners</p>
+                        </div>
+                    </div>
+
+                    <!-- TOOLS Category -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition duration-300 text-center overflow-hidden cursor-pointer border-t-4 border-accent-pink hover:border-b-4 hover:border-t-0">
+                        <div class="transform hover:scale-[1.02] transition duration-300">
+                            <span class="text-5xl mb-3 inline-block">🖌️</span>
+                            <h3 class="text-xl font-extrabold text-primary-text mb-1">TOOLS</h3>
+                            <p class="text-sm text-gray-500 mt-2">Brushes, Sponges, Kits</p>
+                        </div>
+                    </div>
 
                 </div>
             </section>
