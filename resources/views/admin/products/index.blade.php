@@ -10,7 +10,9 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             width: 100%;
             max-width: 900px;
-            margin-top: 50px;
+            /* === KOREKSI DI SINI: Centering the card horizontally === */
+            margin: 50px auto 0 auto;
+            /* margin-top: 50px; diubah menjadi margin: 50px auto 0 auto; */
         }
 
         /* Header Section */
