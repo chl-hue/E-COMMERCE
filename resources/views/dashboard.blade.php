@@ -38,7 +38,7 @@
     <nav class="sidebar flex-shrink-0 bg-white border-r border-pink-light flex flex-col shadow-2xl">
         
         <div class="p-6 border-b border-pink-light">
-            <h2 class="text-2xl font-black text-pink-primary"></h2>
+            <h2 class="text-2xl font-black text-pink-primary">Beauty Central</h2>
             <p class="text-xs text-gray-500">Admin Dashboard</p>
         </div>
 
@@ -144,6 +144,7 @@
                                 <h2 class="text-xl font-bold text-black mb-4 border-b border-gray-100 pb-2">Sales Performance (Monthly)</h2>
                                 <div class="h-64 flex items-center justify-center bg-pink-50 rounded-lg border border-pink-100">
                                     <p class="text-gray-500 italic">
+                                        [Placeholder for Chart Visualization]
                                     </p>
                                 </div>
                             </div>
@@ -157,38 +158,57 @@
                             
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
 
-                                <!-- Product Card 1: Foundation -->
+                                <!-- Product Card 1: Foundation (Gumagamit na ng Inline SVG) -->
                                 <div class="product-card p-4 rounded-xl shadow-md bg-pink-50 text-center cursor-pointer">
-                                    <img src="https://placehold.co/100x100/DB2777/ffffff?text=BASE" 
-                                        alt="Foundation Placeholder"
-                                        class="w-full h-24 object-cover mb-3 rounded-lg">
+                                    <div class="w-full h-24 flex items-center justify-center mb-3 rounded-lg bg-pink-100 text-pink-primary p-4">
+                                        <!-- Inline SVG for Foundation/Base (Compact Case) -->
+                                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v.01M12 20v.01M4 12h.01M20 12h.01M18.364 5.636l-1.414 1.414M5.636 18.364l1.414-1.414M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 12c-1.105 0-2 .895-2 2s.895 2 2 2 2-.895 2-2-.895-2-2-2zM12 4a8 8 0 100 16 8 8 0 000-16z"></path>
+                                        </svg>
+                                    </div>
                                     <p class="text-sm font-medium text-gray-500">Foundation</p>
                                     <p class="text-sm font-bold text-black">Petal Mist Filter</p>
                                 </div>
                                 
-                                <!-- Product Card 2: Blush -->
+                                <!-- Product Card 2: Blush (Gumagamit na ng Inline SVG) -->
                                 <div class="product-card p-4 rounded-xl shadow-md bg-pink-50 text-center cursor-pointer">
-                                    <img src="https://placehold.co/100x100/DB2777/ffffff?text=BLUSH" 
-                                        alt="Blush Placeholder"
-                                        class="w-full h-24 object-cover mb-3 rounded-lg">
+                                    <div class="w-full h-24 flex items-center justify-center mb-3 rounded-lg bg-pink-100 text-pink-primary p-4">
+                                        <!-- Inline SVG for Blush (Circle brush stroke) -->
+                                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 21a9 9 0 009-9H3a9 9 0 009 9z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                    </div>
                                     <p class="text-sm font-medium text-gray-500">Blush</p>
                                     <p class="text-sm font-bold text-black">Fairy Bloom</p>
                                 </div>
 
-                                <!-- Product Card 3: Eyeshadow -->
+                                <!-- Product Card 3: Eyeshadow (Gumagamit na ng Inline SVG) -->
                                 <div class="product-card p-4 rounded-xl shadow-md bg-pink-50 text-center cursor-pointer">
-                                    <img src="https://placehold.co/100x100/DB2777/ffffff?text=PALETTE" 
-                                        alt="Eyeshadow Placeholder"
-                                        class="w-full h-24 object-cover mb-3 rounded-lg">
+                                    <div class="w-full h-24 flex items-center justify-center mb-3 rounded-lg bg-pink-100 text-pink-primary p-4">
+                                        <!-- Inline SVG for Eyeshadow Palette (Rectangle with color swatches) -->
+                                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2" fill="none"></rect>
+                                            <rect x="6" y="6" width="5" height="5" rx="1" fill="#f0abfc" stroke="none"></rect>
+                                            <rect x="13" y="6" width="5" height="5" rx="1" fill="#ec4899" stroke="none"></rect>
+                                            <rect x="6" y="13" width="5" height="5" rx="1" fill="#fbcfe8" stroke="none"></rect>
+                                            <rect x="13" y="13" width="5" height="5" rx="1" fill="#d946ef" stroke="none"></rect>
+                                        </svg>
+                                    </div>
                                     <p class="text-sm font-medium text-gray-500">Eyeshadow</p>
                                     <p class="text-sm font-bold text-black">Stardust Whisper Palette</p>
                                 </div>
 
-                                <!-- Product Card 4: Lip Gloss -->
+                                <!-- Product Card 4: Lip Gloss (Gumagamit na ng Inline SVG) -->
                                 <div class="product-card p-4 rounded-xl shadow-md bg-pink-50 text-center cursor-pointer">
-                                    <img src="https://placehold.co/100x100/DB2777/ffffff?text=LIP" 
-                                        alt="Lip Gloss Placeholder"
-                                        class="w-full h-24 object-cover mb-3 rounded-lg">
+                                    <div class="w-full h-24 flex items-center justify-center mb-3 rounded-lg bg-pink-100 text-pink-primary p-4">
+                                        <!-- Inline SVG for Lip Gloss/Stick -->
+                                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18V6M12 6c1.105 0 2 .895 2 2v10a2 2 0 01-4 0V8c0-1.105.895-2 2-2z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path>
+                                        </svg>
+                                    </div>
                                     <p class="text-sm font-medium text-gray-500">Lip Gloss</p>
                                     <p class="text-sm font-bold text-black">Pixie Potion</p>
                                 </div>
