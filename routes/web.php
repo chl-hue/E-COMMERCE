@@ -3,9 +3,18 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ProductController;
 
+Route::middleware(['web'])->group(function () {
 
-Route::get('/', function () {
-    return view('welcome');
+    Route::get('/', function () {
+        return view('welcome');
+    });
+    
+    Route::prefix('admin')->name('admin.')->group(function () {
+        
+        Route::resource('products', ProductController::class);
+    
+    });
+
 });
 
 Route::middleware([
@@ -31,3 +40,4 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     
     // ... other admin routes
 });
+

@@ -30,7 +30,14 @@
             font-weight: 500;
         }
 
-        .add-button {
+        /* === NEW: Buttons Container for multiple buttons === */
+        .header-buttons {
+            display: flex;
+            gap: 10px; /* Space between buttons */
+        }
+        /* =================================================== */
+
+        .add-button, .category-button { /* Applied styles to both buttons */
             background-color: #ec407a; /* Button pink color */
             color: white;
             border: none;
@@ -40,9 +47,11 @@
             font-weight: bold;
             text-decoration: none;
             transition: background-color 0.3s;
+            /* === KOREKSI DI SINI: Ensures button size consistency === */
+            white-space: nowrap; 
         }
 
-        .add-button:hover {
+        .add-button:hover, .category-button:hover {
             background-color: #d81b60;
         }
 
@@ -105,13 +114,15 @@
             color: #1e88e5;
         }
     </style>
-</head>
-<body>
+{{-- Removed the body tag as it's part of the layout master --}}
 
     <div class="products-card">
         <div class="header">
             <h1>Products Management</h1>
-            <a href="#" class="add-button">Add New Product</a>
+            <div class="header-buttons"> 
+                <a href="/admin/categories" class="category-button">Manage Categories</a> 
+                <a href="/admin/products/create" class="add-button">Manage Product</a> 
+            </div>
         </div>
 
         <table class="products-table">
@@ -158,6 +169,5 @@
         </table>
     </div>
 
-</body>
-</html>
+{{-- Removed the closing body and html tags --}}
 @endsection
