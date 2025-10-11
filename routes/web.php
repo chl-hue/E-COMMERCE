@@ -1,9 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\ProductController;
+
 
 Route::get('/', function () {
-    return view('dashboard');
+    return view('welcome');
 });
 
 Route::middleware([
@@ -14,4 +16,18 @@ Route::middleware([
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
+});
+
+Route::get('/admin/dashboard', function () {
+    // You can return a view directly if the dashboard is static
+    return view('admin.dashboard'); 
+})->name('admin.admin_dashboard');
+
+route::get('poducts', [ProductController::class, 'index'])->name('admin.products.index');
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    // This is the important part:
+    Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+    
+    // ... other admin routes
 });
