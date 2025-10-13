@@ -1,31 +1,148 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Basic Page</title>
+@extends('admin.admin_dashboard')
 
-    <style>
-        /* This is a CSS rule that targets the <h1> element */
-        h1 {
-            color: darkblue; /* Sets the text color to dark blue */
-            text-align: center; /* Centers the text */
-            border-bottom: 2px solid darkblue; /* Adds an underline border */
-            padding-bottom: 10px; /* Adds space below the text and above the border */
+@section('content')
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'pink-primary': '#fd41a2ff', 
+                    'pink-light': '#f382bc',  
+                    'pink-50': '#FFF1F7',        
+                }
+            }
         }
-        
-        /* This CSS targets the <p> element */
-        p {
-            font-family: Arial, sans-serif; /* Sets the font */
-            font-size: 16px; /* Sets the font size */
-        }
-    </style>
-</head>
-<body>
+    }
+</script>
 
-    <h1>FORM SA PAG-ADD NG PRODUCTS</h1>
+<style>
+    .main-content-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start; 
+        padding: 2.5rem 3rem; 
+        flex-grow: 1; 
+        min-height: 100vh;
+        background-color: #FFF1F7; 
+    }
+
+    .product-form-container {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 700px; 
+    }
+    .product-form-container h2 {
+        color: #333; 
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 1.75rem; 
+        font-weight: 600; 
+    }
+    .product-form-container label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #555;
+    }
+    .product-form-container input[type="text"], 
+    .product-form-container input[type="number"], 
+    .product-form-container textarea,
+    .product-form-container select,
+    .product-form-container input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #f382bc; 
+        border-radius: 5px; 
+        box-sizing: border-box; 
+    }
+    .product-form-container input:focus, 
+    .product-form-container textarea:focus, 
+    .product-form-container select:focus {
+        outline: none;
+        border-color: #ff4aa8; 
+        box-shadow: 0 0 0 1px #ff4aa8; 
+    }
+
+    .product-form-container textarea {
+        resize: vertical;
+    }
+    .product-form-container button {
+        width: 100%;
+        background-color: #f549b3; 
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+    }
+    .product-form-container button:hover {
+        background-color: #ff4aa8; 
+    }
+    .product-form-container .form-group {
+        margin-bottom: 15px;
+    }
+
+</style>
+
+<div class="main-content-wrapper">
     
-    <p>This is a paragraph of text. The heading above is styled using the CSS defined in the head section of this HTML document.</p>
+    <div class="product-form-container">
+        <h2>Enter Product Information</h2> 
+        
+        <form action="/submit_product_data" method="POST" enctype="multipart/form-data">
+            
+            <div class="form-group">
+                <label for="product_name">Product Name: *</label> 
+                <input type="text" id="product_name" name="product_name" placeholder="Example: T-Shirt - Blue" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description:</label> 
+                <textarea id="description" name="description" rows="4" placeholder="Brief product description..."></textarea> 
+            </div>
 
-</body>
-</html>
+            <div class="form-group">
+                <label for="category">Category: *</label> 
+                <select id="category" name="category" required>
+                    <option value="" disabled selected>Select Category</option> 
+                    <option value="Face Cosmetics">Face Cosmetics</option>
+                    <option value="Eye Cosmetics">Eye Cosmetics</option>
+                    <option value="Lip Cosmetics">Lip Cosmetics</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="price">Price (PHP): *</label> 
+                <input type="number" id="price" name="price" step="0.01" min="0" placeholder="Example: 499.50" required>
+            </div>
+
+            <div class="form-group">
+                <label for="stock">Stock Quantity: *</label> 
+                <input type="number" id="stock" name="stock" min="0" placeholder="How many units are available?" required> 
+            </div>
+
+            <div class="form-group">
+                <label for="sku">SKU (Product Code):</label> 
+                <input type="text" id="sku" name="sku" placeholder="Example: TS-BLU-S">
+            </div>
+
+            <div class="form-group">
+                <label for="product_image">Upload Image:</label> 
+                <input type="file" id="product_image" name="product_image" accept="image/*">
+            </div>
+
+            <button type="submit">Save Product</button> 
+        </form>
+    </div>
+
+</div>
+
+@endsection
